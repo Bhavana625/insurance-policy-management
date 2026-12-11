@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>My insurance | SecureLife</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="brand">SecureLife Insurance</div>
+  <div class="who"><span id="userName"></span><button class="btn ghost small" id="logoutBtn">Log out</button></div>
+</header>
+
+<main class="container">
+  <p id="flash" class="msg flash"></p>
+
+  <section class="panel">
+    <h2>Buy a policy</h2>
+    <div id="policyList" class="policy-grid"></div>
+  </section>
+
+  <section class="panel">
+    <h2>My policies</h2>
+    <div class="table-wrap" id="subscriptionTable"></div>
+  </section>
+
+  <div class="grid-2">
+    <section class="panel">
+      <h2>File a claim</h2>
+      <form id="claimForm">
+        <label>Policy <select id="claimPolicy" required></select></label>
+        <label>Amount (₹) <input type="number" id="claimAmount" min="1" step="0.01" required></label>
+        <label>What happened? <textarea id="claimDescription" maxlength="500" required></textarea></label>
+        <button class="btn" type="submit">File claim</button>
+      </form>
+      <p id="claimMsg" class="msg"></p>
+    </section>
+
+    <section class="panel">
+      <h2>My claims</h2>
+      <div class="table-wrap" id="claimTable"></div>
+    </section>
+  </div>
+</main>
+
+<script src="/js/api.js"></script>
+<script src="/js/customer.js"></script>
+</body>
+</html>

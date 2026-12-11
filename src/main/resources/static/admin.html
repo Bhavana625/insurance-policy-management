@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Admin | SecureLife</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="brand">SecureLife Admin</div>
+  <div class="who"><span id="userName"></span><button class="btn ghost small" id="logoutBtn">Log out</button></div>
+</header>
+
+<main class="container">
+  <p id="flash" class="msg flash"></p>
+
+  <section class="panel">
+    <h2>Claims to review</h2>
+    <label style="max-width:220px">Show
+      <select id="claimFilter">
+        <option value="PENDING">Pending</option>
+        <option value="APPROVED">Approved</option>
+        <option value="REJECTED">Rejected</option>
+        <option value="">All claims</option>
+      </select>
+    </label>
+    <div class="table-wrap" id="claimTable"></div>
+  </section>
+
+  <div class="grid-2">
+    <section class="panel">
+      <h2>Add a policy</h2>
+      <form id="policyForm">
+        <label>Name <input id="pName" required maxlength="100"></label>
+        <label>Type
+          <select id="pType"><option value="HEALTH">Health</option><option value="LIFE">Life</option><option value="VEHICLE">Vehicle</option></select>
+        </label>
+        <label>Description <textarea id="pDescription" required maxlength="500"></textarea></label>
+        <div class="form-row">
+          <label>Base premium (₹) <input type="number" id="pPremium" min="1" step="0.01" required></label>
+          <label>Cover (₹) <input type="number" id="pCoverage" min="1000" step="0.01" required></label>
+          <label>Years <input type="number" id="pYears" min="1" max="40" required></label>
+        </div>
+        <button class="btn" type="submit">Add policy</button>
+      </form>
+      <p id="policyMsg" class="msg"></p>
+    </section>
+
+    <section class="panel">
+      <h2>All policies</h2>
+      <div class="table-wrap" id="policyTable"></div>
+    </section>
+  </div>
+</main>
+
+<script src="/js/api.js"></script>
+<script src="/js/admin.js"></script>
+</body>
+</html>

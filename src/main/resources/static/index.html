@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SecureLife Insurance</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+<header class="topbar"><div class="brand">SecureLife Insurance</div></header>
+
+<main class="container">
+  <section class="hero">
+    <h1>Choose cover, see your premium, file claims online.</h1>
+    <p>Create an account to buy a policy and track your claims in one place.</p>
+  </section>
+
+  <div class="grid-2">
+    <section class="panel">
+      <h2>Log in</h2>
+      <form id="loginForm">
+        <label>Email <input type="email" id="loginEmail" required autocomplete="username"></label>
+        <label>Password <input type="password" id="loginPassword" required autocomplete="current-password"></label>
+        <button class="btn" type="submit">Log in</button>
+      </form>
+      <p id="loginMsg" class="msg"></p>
+      <p class="hint">Admin demo account: admin@insurance.com / admin123</p>
+    </section>
+
+    <section class="panel">
+      <h2>Create an account</h2>
+      <form id="registerForm">
+        <label>Full name <input id="regName" required maxlength="100"></label>
+        <div class="form-row">
+          <label>Email <input type="email" id="regEmail" required></label>
+          <label>Age <input type="number" id="regAge" min="18" max="100" required></label>
+        </div>
+        <label>Password <input type="password" id="regPassword" minlength="6" required autocomplete="new-password"></label>
+        <button class="btn" type="submit">Create account</button>
+      </form>
+      <p id="registerMsg" class="msg"></p>
+    </section>
+  </div>
+
+  <section class="panel">
+    <h2>Policies we offer</h2>
+    <div id="policyList" class="policy-grid"></div>
+  </section>
+</main>
+
+<script src="/js/api.js"></script>
+<script src="/js/auth.js"></script>
+</body>
+</html>
